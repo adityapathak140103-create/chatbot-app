@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Support Chat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="chat-container">
+    <h2>💬 Support Chat (Medium Level)</h2>
+
+    <div id="chatbox"></div>
+
+    <div class="chat-input">
+        <input type="text" id="msg" placeholder="Type your message...">
+        <button onclick="sendMsg()">Send</button>
+    </div>
+</div>
+
+<script>
+function sendMsg() {
+    let msg = document.getElementById("msg").value;
+
+    if(msg.trim() === "") return;
+
+    let chatbox = document.getElementById("chatbox");
+
+    // Show user message
+    chatbox.innerHTML += `<p class="user"><b>You:</b> ${msg}</p>`;
+
+    fetch('/chat', {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: msg})
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        // Bot response
+        chatbox.innerHTML += `<p class="bot"><b>Bot:</b> ${data.response}</p>`;
+
+        // Follow-up questions
+        if(data.followups && data.followups.length > 0){
+            data.followups.forEach(q => {
+                chatbox.innerHTML += `
+                    <p style="color:#555; font-style:italic;">
+                        👉 ${q}
+                    </p>
+                `;
+            });
+        }
+
+        chatbox.scrollTop = chatbox.scrollHeight;
+    });
+
+    document.getElementById("msg").value = "";
+}
+</script>
+
+</body>
+</html>

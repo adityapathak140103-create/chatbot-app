@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mental Health Check</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f7fb;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            width: 400px;
+            margin: 40px auto;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+        select, button {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Maternal Mental Health Check</h2>
+
+    <form action="/predict" method="post">
+
+        <label>Age:</label>
+        <select name="age">
+            <option>20-25</option>
+            <option>25-30</option>
+            <option>30-35</option>
+            <option>35-40</option>
+        </select>
+
+        <label>Feeling sad?</label>
+        <select name="sad"><option>Yes</option><option>No</option></select>
+
+        <label>Irritable?</label>
+        <select name="irritable"><option>Yes</option><option>No</option></select>
+
+        <label>Trouble sleeping?</label>
+        <select name="sleep"><option>Yes</option><option>No</option></select>
+
+        <label>Concentration issues?</label>
+        <select name="conc"><option>Yes</option><option>No</option></select>
+
+        <label>Appetite changes?</label>
+        <select name="appetite"><option>Yes</option><option>No</option></select>
+
+        <label>Feeling anxious?</label>
+        <select name="anx"><option>Yes</option><option>No</option></select>
+
+        <label>Feeling guilt?</label>
+        <select name="guilt"><option>Yes</option><option>No</option></select>
+
+        <label>Bonding issues?</label>
+        <select name="bond"><option>Yes</option><option>No</option></select>
+
+        <button type="submit">Check Result</button>
+    </form>
+</div>
+
+</body>
+</html>

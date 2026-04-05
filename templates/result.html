@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+
+    <!-- Link CSS (if using style.css) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f7fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .box {
+            background: white;
+            padding: 35px;
+            width: 420px;
+            border-radius: 12px;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .status {
+            font-size: 26px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .low {
+            color: #28a745;
+        }
+
+        .high {
+            color: #dc3545;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .alert-box {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            background: #ffe5e5;
+            color: #b30000;
+            font-weight: bold;
+        }
+
+        .normal-box {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            background: #e6f9ec;
+            color: #1e7e34;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: white;
+            background: #007BFF;
+            padding: 10px 18px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🧠 Depression Assessment Result</h2>
+
+    {% if level == "Low" %}
+        <div class="status low">😊 LOW</div>
+        <div class="normal-box">
+            {{ message }}
+        </div>
+
+    {% elif level == "High" %}
+        <div class="status high">⚠️ HIGH</div>
+        <div class="alert-box">
+            {{ message }}
+        </div>
+    {% endif %}
+
+    <a href="/">⬅ Go Back</a>
+</div>
+
+</body>
+</html>
